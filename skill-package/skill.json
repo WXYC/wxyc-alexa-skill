@@ -1,0 +1,68 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "name": "WXYC Radio",
+          "summary": "Listen to WXYC 89.3 FM, freeform student radio from UNC Chapel Hill.",
+          "description": "WXYC 89.3 FM is the student-run freeform radio station at the University of North Carolina at Chapel Hill, broadcasting since 1977. WXYC's DJs play music from every genre, era, and corner of the world — jazz, rock, electronic, hip-hop, classical, country, international, and the unclassifiable in between — with no rotation, no algorithm, and no commercials.\n\nSay \"Alexa, play W X Y C Radio\" to start the live stream. You can pause, resume, or stop the stream with the standard Alexa voice commands.\n\nWXYC is listener-supported and broadcasts 24 hours a day. Learn more at wxyc.org.",
+          "smallIconUri": "file://assets/images/en-US_smallIcon.png",
+          "largeIconUri": "file://assets/images/en-US_largeIcon.png",
+          "examplePhrases": [
+            "Alexa, play W X Y C Radio",
+            "Alexa, ask W X Y C Radio to play",
+            "Alexa, stop"
+          ],
+          "keywords": [
+            "WXYC",
+            "radio",
+            "music",
+            "freeform",
+            "college radio",
+            "UNC",
+            "Chapel Hill",
+            "indie",
+            "live stream"
+          ],
+          "updatesDescription": "Initial release."
+        }
+      },
+      "isAvailableWorldwide": false,
+      "testingInstructions": "1. Say \"Alexa, play W X Y C Radio.\" 2. The live stream from https://audio-mp3.ibiblio.org/wxyc.mp3 should begin playing. 3. Say \"Alexa, stop\" to end playback. 4. Say \"Alexa, resume\" to restart the stream. The skill streams the live broadcast only — there is no on-demand content or track navigation.",
+      "category": "MUSIC_AND_AUDIO",
+      "distributionCountries": [
+        "US",
+        "CA",
+        "GB",
+        "AU",
+        "IE",
+        "NZ"
+      ]
+    },
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "usesPersonalInfo": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "containsAds": false,
+      "locales": {
+        "en-US": {
+          "privacyPolicyUrl": "https://wxyc.org/privacy"
+        }
+      }
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "sourceDir": "lambda"
+        },
+        "interfaces": [
+          {
+            "type": "AUDIO_PLAYER"
+          }
+        ]
+      }
+    },
+    "manifestVersion": "1.0"
+  }
+}

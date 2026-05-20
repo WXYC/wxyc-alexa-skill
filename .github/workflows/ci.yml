@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lambda
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: lambda/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  validate-skill-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate skill.json is parseable JSON
+        run: |
+          jq empty skill-package/skill.json
+          jq empty skill-package/interactionModels/custom/en-US.json
+      - name: Confirm AUDIO_PLAYER interface is declared
+        run: |
+          jq -e '.manifest.apis.custom.interfaces | map(.type) | index("AUDIO_PLAYER")' \
+            skill-package/skill.json > /dev/null
+      - name: Confirm invocation name is lowercase
+        run: |
+          INVOCATION=$(jq -r '.interactionModel.languageModel.invocationName' \
+            skill-package/interactionModels/custom/en-US.json)
+          if [ "$INVOCATION" != "$(echo "$INVOCATION" | tr '[:upper:]' '[:lower:]')" ]; then
+            echo "Invocation name must be lowercase: $INVOCATION"
+            exit 1
+          fi
