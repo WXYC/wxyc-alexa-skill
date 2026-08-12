@@ -1,6 +1,7 @@
 {
   "name": "wxyc-alexa-skill-lambda",
   "version": "0.1.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "description": "Alexa skill Lambda for streaming WXYC 89.3 FM",
   "main": "index.js",
